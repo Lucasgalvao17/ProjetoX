@@ -344,7 +344,7 @@ CSS_ESCURO = """
   --fundo: #15111F;
   --campo: #292238;
   --borda: #3A3252;
-  --borda-tabela: #C9CFE0;       /* a tabela é invertida por filtro (abaixo): esta cor sai escura */
+  --borda-tabela: #A9AFC8;       /* a tabela é invertida por filtro (abaixo): esta cor sai como um roxo-acinzentado suave */
   --texto: #ECE9F5;
   --texto-suave: #B6B0CC;
   --titulo: #FFFFFF;
@@ -493,6 +493,8 @@ CSS_ESCURO = """
   border-color: var(--borda-tabela);
   filter: invert(.88) hue-rotate(180deg);
 }
+/* No Streamlit atual há uma segunda moldura interna; sem isto ela vira um contorno branco brilhante após o filtro. */
+[data-testid="stDataFrameResizable"] { border-color: var(--borda-tabela) !important; }
 """
 
 def css_tema(modo: str) -> str:
