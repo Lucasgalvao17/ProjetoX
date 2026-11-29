@@ -434,10 +434,11 @@ CSS_LOGIN = """
   border-radius: 16px !important;
   padding: 1.5rem 1.75rem 1.75rem !important;
   box-shadow: 0 6px 22px var(--sombra);
+  min-height: 28rem;             /* mesma altura do painel de boas-vindas ao lado */
 }
 
 .atila-hero {
-  min-height: 27rem;
+  min-height: 28rem;             /* o cartão do formulário usa a mesma altura mínima */
   padding: 2.5rem 2.25rem;
   border-radius: 16px;
   background: var(--hero-fundo);
@@ -467,6 +468,9 @@ CSS_LOGIN = """
 @media (max-width: 640px) {
   .atila-hero { min-height: auto; padding: 1.5rem 1.25rem; }
   .atila-hero__titulo { font-size: 2rem; }
+  [data-testid="stMain"] [data-testid="stVerticalBlock"]:not([data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"]):has(> [data-testid="stTabs"]) {
+    min-height: auto; padding: 1.25rem 1.1rem 1.4rem !important;
+  }
 }
 """
 
