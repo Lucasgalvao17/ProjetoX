@@ -202,6 +202,21 @@ Entre as características da estrutura visual estão:
 
 A centralização da configuração visual contribui para manter uma organização entre as diferentes páginas e facilita possíveis alterações futuras no design.
 
+## 14.1 Compatibilidade do tema com o Streamlit
+
+O tema (`views/tema.py`) é feito só de CSS e depende da estrutura HTML que o Streamlit gera. As versões recentes (1.67 em diante) removeram o BaseWeb (`[data-baseweb=...]`) e o `stVerticalBlockBorderWrapper`, e o CSS que usava esses seletores deixou de ter efeito: o cartão do login sumia no tema escuro, os campos ficavam brancos e as abas perdiam o destaque.
+
+Por isso o tema mantém os seletores antigos (versões anteriores continuam iguais) e acrescenta os novos, baseados em `data-testid` e em `role`:
+
+| Elemento | Seletor atual |
+|---|---|
+| Cartão do login / formulários | `stVerticalBlock` que contém `stTabs`; `stForm` |
+| Campos | `stTextInputRootElement`, `stNumberInputContainer`, `stTextAreaRootElement`, `stDateInputField`, `stTimeInputTimeDisplay`, `[role="group"]` do select |
+| Lista suspensa e calendário | `[data-testid$="VirtualDropdown"]`, `stDateInputCalendar` |
+| Abas | `[role="tab"]`, `SelectionIndicator` |
+
+Cada atualização grande do Streamlit pode mudar esses nomes. Se algum cartão ou campo ficar sem estilo, inspecione o elemento no navegador e ajuste o seletor.
+
 ## 15. Experiência de utilização (UX)
 
 A experiência de utilização do ATILA V2 foi pensada para que as principais funcionalidades estejam acessíveis de forma organizada.
