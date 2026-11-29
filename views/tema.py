@@ -335,6 +335,7 @@ CSS_ESCURO = """
   --hero-logo-texto: var(--roxo-900);
   --hero-traco: var(--laranja);
   --borda-forte: #7C6FA8;
+  --borda-campo: #6E6492;        /* borda dos campos (contraste ~3:1 com o fundo) */
 
   /* Avisos no escuro: fundo escuro tingido, borda viva e texto claro (contraste > 10:1). */
   --info-fundo: #0F2F38;    --info-borda: #3BB5C6;    --info-texto: #E3F7FA;
@@ -373,6 +374,33 @@ CSS_ESCURO = """
 [data-baseweb="select"] div, [data-baseweb="select"] span { color: var(--texto); }
 [data-baseweb="select"] svg, [data-baseweb="input"] svg { fill: var(--texto-suave); }
 .stApp ::placeholder { color: var(--texto-suave) !important; -webkit-text-fill-color: var(--texto-suave) !important; opacity: 1; }
+
+/* Campos no Streamlit atual: fundo escuro, borda visível e texto claro (sem isto ficam brancos no tema escuro). */
+[data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"], [data-testid="stTextAreaRootElement"],
+[data-testid="stDateInputField"], [data-testid="stTimeInputTimeDisplay"],
+[data-testid="stSelectbox"] [role="group"], [data-testid="stMultiSelect"] [role="group"] {
+  background-color: var(--campo) !important;
+  border-color: var(--borda-campo) !important;
+}
+[data-testid="stTextInputRootElement"] input, [data-testid="stNumberInputContainer"] input,
+[data-testid="stTextAreaRootElement"] textarea,
+[data-testid="stDateInputField"], [data-testid="stDateInputField"] *,
+[data-testid="stTimeInputTimeDisplay"], [data-testid="stTimeInputTimeDisplay"] *,
+[data-testid="stSelectbox"] [role="group"] input, [data-testid="stMultiSelect"] [role="group"] input {
+  color: var(--texto) !important;
+  -webkit-text-fill-color: var(--texto) !important;
+  caret-color: var(--texto);
+}
+/* Ícones dos campos (passos do número, calendário, setinha da lista) */
+[data-testid="stNumberInputStepDown"], [data-testid="stNumberInputStepUp"], [data-testid="stDateInputCalendarButton"],
+[data-testid="stTextInputRootElement"] button,
+[data-testid="stSelectbox"] [role="group"] button, [data-testid="stMultiSelect"] [role="group"] button {
+  color: var(--texto-suave) !important;
+}
+[data-testid="stCheckbox"] label:has(input:not(:checked)) > span + div {
+  background-color: var(--campo) !important;
+  border-color: var(--borda-campo) !important;
+}
 
 /* ---------- Listas suspensas, calendário, menu ⋮ e janelas (ficam fora do .stApp) ---------- */
 [data-baseweb="popover"] > div, [data-baseweb="popover"] [data-baseweb="menu"], [data-baseweb="popover"] ul,
