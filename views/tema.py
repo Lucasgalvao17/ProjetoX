@@ -183,6 +183,12 @@ CSS = """
   transition: box-shadow .15s ease, transform .15s ease;
 }
 [data-testid="stMetric"]:hover { box-shadow: 0 4px 14px var(--sombra); transform: translateY(-1px); }
+/* Rótulos longos (ex.: "Aprovadas (próximas)") quebram de linha nos espaços em vez de ficarem cortados com "...",
+   e nunca no meio de uma palavra. */
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+  overflow-wrap: normal !important; word-break: normal !important;
+}
 [data-testid="stMetricLabel"] { color: var(--texto-suave); font-weight: 600; }
 [data-testid="stMetricValue"] { font-weight: 700; }
 
@@ -305,7 +311,10 @@ button[data-baseweb="tab"][aria-selected="true"] { color: var(--titulo); }
   box-shadow: 0 1px 3px var(--sombra);
   transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
-[data-testid="stMain"] a[data-testid="stPageLink-NavLink"] p { font-weight: 700; color: var(--titulo); }
+[data-testid="stMain"] a[data-testid="stPageLink-NavLink"] p {
+  font-weight: 700; color: var(--titulo);
+  white-space: normal; overflow: visible; text-overflow: clip;   /* rótulos longos quebram de linha, não ficam cortados */
+}
 [data-testid="stMain"] a[data-testid="stPageLink-NavLink"]:hover {
   border-color: var(--foco);
   box-shadow: 0 4px 14px var(--sombra);
