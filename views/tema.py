@@ -287,12 +287,18 @@ button[data-baseweb="tab"][aria-selected="true"] { color: var(--titulo); }
 }
 
 /* Atalhos da tela inicial do professor (links de página fora do menu) */
+/* O atalho preenche a coluna, como os indicadores. O encolhimento vinha do stElementContainer (largura = conteúdo). */
+[data-testid="stMain"] [data-testid="stElementContainer"]:has(> [data-testid="stPageLink"]),
+[data-testid="stMain"] [data-testid="stPageLink"] { width: 100%; }
 [data-testid="stMain"] a[data-testid="stPageLink-NavLink"] {
   background: var(--superficie);
   border: 1px solid var(--borda);
   border-left: 5px solid var(--laranja);
   border-radius: 10px;
   padding: .9rem 1rem;
+  width: 100%;
+  min-height: 3.5rem;
+  box-sizing: border-box;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 [data-testid="stMain"] a[data-testid="stPageLink-NavLink"] p { font-weight: 700; color: var(--titulo); }
