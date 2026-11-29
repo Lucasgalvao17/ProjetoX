@@ -85,7 +85,7 @@ CSS = """
   line-height: 1.25;
   position: relative;
   padding-bottom: .75rem;
-  margin-bottom: .35rem;
+  margin-bottom: .6rem;
   border-bottom: 1px solid var(--verde-agua);
 }
 .stApp h1::after {
@@ -251,6 +251,18 @@ button[data-baseweb="tab"][aria-selected="true"] { color: var(--titulo); }
   -webkit-text-fill-color: var(--texto-suave) !important;
   opacity: 1;
   cursor: default;
+}
+
+/* Acabamento */
+.stApp ::selection { background: rgba(243, 146, 0, .35); }
+[data-testid="stAppDeployButton"] { display: none; }   /* só aparece rodando localmente; não faz sentido para o usuário final */
+.stApp [data-testid="stBaseButton-primary"], .stApp [data-testid="stBaseButton-primaryFormSubmit"] {
+  box-shadow: 0 1px 3px var(--sombra);
+  transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.stApp [data-testid="stBaseButton-primary"]:hover, .stApp [data-testid="stBaseButton-primaryFormSubmit"]:hover {
+  box-shadow: 0 4px 12px var(--sombra);
+  transform: translateY(-1px);
 }
 
 /* ---------- Tabelas, avisos e atalhos ---------- */
