@@ -255,6 +255,15 @@ button[data-baseweb="tab"][aria-selected="true"] { color: var(--titulo); }
 .stApp [data-testid="stAlert"] a { text-decoration: underline; }
 [data-testid="stVerticalBlockBorderWrapper"] { border-radius: 14px; background: var(--superficie); }
 
+/* Formulários (st.form) como cartões. No Streamlit atual a moldura nativa é quase transparente e some no tema escuro. */
+[data-testid="stForm"] {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 1.25rem 1.25rem 1rem;
+  box-shadow: 0 1px 3px var(--sombra);
+}
+
 /* Atalhos da tela inicial do professor (links de página fora do menu) */
 [data-testid="stMain"] a[data-testid="stPageLink-NavLink"] {
   background: var(--superficie);
