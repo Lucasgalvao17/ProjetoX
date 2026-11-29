@@ -213,6 +213,22 @@ button[data-baseweb="tab"][aria-selected="true"] { color: var(--titulo); }
   outline-offset: 2px;
 }
 
+/* Campos no Streamlit atual (sem BaseWeb): cada tipo de campo tem o seu contêiner com borda. As regras
+   [data-baseweb] acima continuam valendo para versões antigas. */
+[data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"], [data-testid="stTextAreaRootElement"],
+[data-testid="stDateInputField"], [data-testid="stTimeInputTimeDisplay"],
+[data-testid="stSelectbox"] [role="group"], [data-testid="stMultiSelect"] [role="group"] {
+  border-radius: 10px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+[data-testid="stTextInputRootElement"]:focus-within, [data-testid="stNumberInputContainer"]:focus-within,
+[data-testid="stTextAreaRootElement"]:focus-within, [data-testid="stDateInputField"]:focus-within,
+[data-testid="stTimeInputTimeDisplay"]:focus-within,
+[data-testid="stSelectbox"] [role="group"]:focus-within, [data-testid="stMultiSelect"] [role="group"]:focus-within {
+  border-color: var(--foco) !important;
+  box-shadow: 0 0 0 2px var(--foco-sombra);
+}
+
 /* ---------- Tabelas, avisos e atalhos ---------- */
 [data-testid="stDataFrame"] {
   border: 1px solid var(--borda);
