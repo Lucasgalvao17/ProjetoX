@@ -424,6 +424,18 @@ CSS_LOGIN = """
   padding: 0 !important;
 }
 
+/* Streamlit atual (sem BaseWeb e sem stVerticalBlockBorderWrapper): o cartão é o próprio bloco com borda do
+   st.container(border=True), o que aparece como um stVerticalBlock que contém as abas. As duas regras acima só
+   valem em versões antigas; sem esta o cartão sumia no tema escuro, porque a borda nativa é quase transparente.
+   O :not() deixa de fora o bloco que fica dentro do wrapper antigo, para não desenhar dois cartões. */
+[data-testid="stMain"] [data-testid="stVerticalBlock"]:not([data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"]):has(> [data-testid="stTabs"]) {
+  background: var(--superficie) !important;
+  border: 2px solid var(--borda-forte) !important;
+  border-radius: 16px !important;
+  padding: 1.5rem 1.75rem 1.75rem !important;
+  box-shadow: 0 6px 22px var(--sombra);
+}
+
 .atila-hero {
   min-height: 27rem;
   padding: 2.5rem 2.25rem;
