@@ -244,6 +244,14 @@ button[data-baseweb="tab"][aria-selected="true"] { color: var(--titulo); }
   border-color: var(--foco) !important;
   box-shadow: 0 0 0 2px var(--foco-sombra);
 }
+/* Campos somente leitura (ex.: Meu Perfil): texto legível e fundo diferente, para parecerem informação e não campo vazio. */
+[data-testid="stTextInputRootElement"]:has(input:disabled) { background-color: var(--fundo) !important; }
+[data-testid="stTextInputRootElement"] input:disabled {
+  color: var(--texto-suave) !important;
+  -webkit-text-fill-color: var(--texto-suave) !important;
+  opacity: 1;
+  cursor: default;
+}
 
 /* ---------- Tabelas, avisos e atalhos ---------- */
 [data-testid="stDataFrame"] {
