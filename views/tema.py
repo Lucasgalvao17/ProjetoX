@@ -190,6 +190,12 @@ button[data-baseweb="tab"][aria-selected="true"] { color: var(--titulo); }
 [data-baseweb="tab-highlight"] { background-color: var(--laranja) !important; height: 3px !important; }
 [data-baseweb="tab-border"] { background-color: var(--borda) !important; }
 
+/* Abas no Streamlit atual (sem BaseWeb): o destaque é o react-aria-SelectionIndicator. Aba ativa em destaque,
+   as demais em tom suave; o indicador laranja aparece também no tema escuro (o roxo padrão quase sumia). */
+[role="tablist"] [class*="SelectionIndicator"] { background-color: var(--laranja) !important; height: 3px !important; }
+.stApp [role="tab"] p { font-weight: 600; color: var(--texto-suave); transition: color .15s ease; }
+.stApp [role="tab"]:hover p, .stApp [role="tab"][aria-selected="true"] p { color: var(--titulo); }
+
 /* ---------- Botões e campos ---------- */
 .stApp .stButton button, .stApp [data-testid="stFormSubmitButton"] button {
   border-radius: 10px;
