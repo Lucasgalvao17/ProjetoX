@@ -321,6 +321,14 @@ button[data-baseweb="tab"][aria-selected="true"] { color: var(--titulo); }
   transform: translateY(-1px);
 }
 
+/* Telas médias (tablet, ou menu lateral aberto): as colunas que têm cartões ganham uma largura mínima e quebram
+   de linha (o Streamlit já usa flex-wrap) em vez de espremer o conteúdo. No celular o Streamlit empilha sozinho. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  [data-testid="stMain"] [data-testid="stColumn"]:has([data-testid="stMetric"]) { min-width: 120px; }
+  [data-testid="stMain"] [data-testid="stColumn"]:has([data-testid="stPageLink"]) { min-width: 200px; }
+  [data-testid="stMain"] [data-testid="stColumn"]:has([data-testid="stButton"]) { min-width: 130px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
