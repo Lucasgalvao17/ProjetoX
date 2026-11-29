@@ -442,6 +442,7 @@ CSS_ESCURO = """
 .stApp button[kind="secondary"], .stApp button[kind="secondaryFormSubmit"] {
   background-color: var(--superficie);
   border-color: var(--borda);
+  color: var(--texto);           /* sem isto o ícone (ex.: Atualizar, Modo claro) herda o roxo escuro e some */
 }
 .stApp [data-testid="stBaseButton-secondary"]:hover, .stApp [data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 .stApp button[kind="secondary"]:hover, .stApp button[kind="secondaryFormSubmit"]:hover {
