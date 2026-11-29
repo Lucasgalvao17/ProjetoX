@@ -99,7 +99,8 @@ CSS = """
 }
 .stApp h2 { font-weight: 700; font-size: 1.4rem; }
 .stApp h3 { font-weight: 600; font-size: 1.15rem; }
-.stApp [data-testid="stCaptionContainer"] { color: var(--texto-suave); }
+/* O Streamlit aplica opacity .6 por cima da cor da legenda, o que derruba o contraste (texto apagado). */
+.stApp [data-testid="stCaptionContainer"] { color: var(--texto-suave); opacity: 1; }
 
 /* ---------- Menu lateral: laranja da faculdade, com texto roxo legível ---------- */
 [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
