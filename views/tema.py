@@ -402,6 +402,16 @@ CSS_ESCURO = """
   border-color: var(--borda-campo) !important;
 }
 
+/* Lista suspensa e calendário (Streamlit atual) */
+[data-testid$="VirtualDropdown"], [data-testid="stDateInputCalendar"] {
+  background-color: var(--superficie) !important;
+  border-color: var(--borda) !important;
+  color: var(--texto) !important;
+}
+[data-testid$="VirtualDropdown"] [role="option"] *, [data-testid="stDateInputCalendar"] * { color: var(--texto) !important; }
+[data-testid$="VirtualDropdown"] [role="option"]:hover > div,
+[data-testid$="VirtualDropdown"] [role="option"][aria-selected="true"] > div { background-color: var(--borda) !important; }
+
 /* ---------- Listas suspensas, calendário, menu ⋮ e janelas (ficam fora do .stApp) ---------- */
 [data-baseweb="popover"] > div, [data-baseweb="popover"] [data-baseweb="menu"], [data-baseweb="popover"] ul,
 [data-baseweb="calendar"] {
