@@ -179,7 +179,10 @@ CSS = """
   border-left: 5px solid var(--laranja);
   border-radius: 10px;
   padding: .9rem 1.1rem;
+  box-shadow: 0 1px 3px var(--sombra);
+  transition: box-shadow .15s ease, transform .15s ease;
 }
+[data-testid="stMetric"]:hover { box-shadow: 0 4px 14px var(--sombra); transform: translateY(-1px); }
 [data-testid="stMetricLabel"] { color: var(--texto-suave); font-weight: 600; }
 [data-testid="stMetricValue"] { font-weight: 700; }
 
@@ -299,12 +302,14 @@ button[data-baseweb="tab"][aria-selected="true"] { color: var(--titulo); }
   width: 100%;
   min-height: 3.5rem;
   box-sizing: border-box;
-  transition: border-color .15s ease, box-shadow .15s ease;
+  box-shadow: 0 1px 3px var(--sombra);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 [data-testid="stMain"] a[data-testid="stPageLink-NavLink"] p { font-weight: 700; color: var(--titulo); }
 [data-testid="stMain"] a[data-testid="stPageLink-NavLink"]:hover {
   border-color: var(--foco);
-  box-shadow: 0 2px 10px var(--sombra);
+  box-shadow: 0 4px 14px var(--sombra);
+  transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
