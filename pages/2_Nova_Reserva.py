@@ -46,7 +46,8 @@ with c1:
     tipo = st.selectbox("Tipo de aula", ["Teórica", "Laboratório de Informática", "Auditório", "Prática"])
     alunos = st.number_input("Quantidade de alunos", min_value=1, max_value=500, value=32, step=1)
 with c2:
-    data = st.date_input("Data", value=tempo.hoje())
+    # format só muda como a data aparece no campo; o valor continua sendo um `date`.
+    data = st.date_input("Data", value=tempo.hoje(), format="DD/MM/YYYY")
     inicio = st.time_input("Horário inicial", value=time(14, 0))
     fim = st.time_input("Horário final", value=time(16, 0))
 
