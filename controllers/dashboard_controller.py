@@ -152,5 +152,5 @@ def dashboard_admin():
     elif d["recentes"].empty:
         st.info("Nenhum agendamento de hoje em diante.")
     else:
-        cols_tab = ["id", "professor", "disciplina", "sala", "data", "inicio", "fim", "status"]
+        cols_tab = ["professor", "disciplina", "sala", "data", "inicio", "fim", "status"]
         st.dataframe(d["recentes"][cols_tab], use_container_width=True, hide_index=True)
