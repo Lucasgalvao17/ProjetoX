@@ -5,7 +5,7 @@ from utils.firestore_client import FirestoreError
 from views.layout import configurar_pagina, menu_lateral, carregar, avisar
 from views.reservas_view import abas_reservas, mapa_rotulos
 
-COLUNAS = ["id", "professor", "disciplina", "sala", "data", "inicio", "fim", "alunos",
+COLUNAS = ["professor", "disciplina", "sala", "data", "inicio", "fim", "alunos",
            "situacao", "motivo", "justificativa", "criado_por"]
 
 configurar_pagina()
