@@ -136,7 +136,12 @@ def dashboard_admin():
     if d["visao_salas"].empty:
         st.info("Nenhuma sala cadastrada.")
     else:
-        mostrar = d["visao_salas"].rename(columns={"reservas_ativas": "reservas ativas (hoje em diante)"})
+        # `id` é só o identificador interno do Firestore: some da exibição, mas continua nos dados.
+        mostrar = (
+            d["visao_salas"]
+            .drop(columns=["id"], errors="ignore")
+            .rename(columns={"reservas_ativas": "reservas ativas (hoje em diante)"})
+        )
         st.dataframe(mostrar, use_container_width=True, hide_index=True)
 
     st.subheader("Agendamentos recentes")
