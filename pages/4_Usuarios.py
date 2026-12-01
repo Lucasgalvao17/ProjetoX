@@ -32,7 +32,8 @@ def tentar(acao, sucesso):
 
 
 with aba_lista:
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    # `id` fica só escondido na exibição: as outras abas usam ele para editar/redefinir senha.
+    st.dataframe(df, use_container_width=True, hide_index=True, column_config={"id": None})
 
 with aba_novo:
     n_nome = st.text_input("Nome completo", key="novo_nome")
