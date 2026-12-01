@@ -34,7 +34,8 @@ aba_lista, aba_nova, aba_editar, aba_excluir = st.tabs(
     [f"Salas cadastradas ({len(df)})", "Cadastrar sala", "Editar sala", "Excluir sala"])
 
 with aba_lista:
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    # `id` fica só escondido na exibição: as abas Editar e Excluir usam ele para achar a sala.
+    st.dataframe(df, use_container_width=True, hide_index=True, column_config={"id": None})
 
 with aba_nova:
     with st.form("sala_form"):
